@@ -1,0 +1,65 @@
+/* Import react-tweet styles */
+@import "react-tweet/theme.css";
+
+@import "./styles/effects.css";
+@import "./styles/crt-terminal.css";
+@import "./styles/shelves.css";
+@import "./styles/film.css";
+@import "./styles/prose.css";
+@import "./styles/screen.css";
+@import "./styles/transitions.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		/* Prose typography tokens — used by essay reading view only */
+		--prose-font: var(--font-prose), Georgia, "Times New Roman", serif;
+		--prose-mono-font: var(--font-ioskeley-mono), monospace;
+		--prose-measure: 68ch;
+		/* 17px → 19px fluid */
+		--prose-body-size: clamp(1.0625rem, 1.04rem + 0.12vw, 1.1875rem);
+		--prose-body-leading: 1.8;
+		--prose-heading-leading: 1.2;
+
+		/* ── Canonical brand tokens (single source of truth) ── */
+		--brand-purple: #8b5cf6;
+		--brand-purple-bright: #a78bfa; /* lighter violet for text on dark */
+		--brand-cyan: #06b6d4;
+		/* Prose link color (dark mode); previously undefined → fell back to inherit */
+		--link-color: var(--brand-purple-bright);
+	}
+
+	html {
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		overflow-x: hidden;
+		/* Hardware acceleration for theme switching */
+		will-change: color-scheme;
+		transition: background-color 0s !important;
+		color-scheme: light dark;
+	}
+
+	@media (max-width: 639px) {
+		html {
+			will-change: auto;
+		}
+	}
+
+	body {
+		/* Hardware acceleration and prevent jarring color shifts */
+		will-change: background-color;
+		transition: background-color 0s !important;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+	}
+
+	@media (max-width: 639px) {
+		body {
+			will-change: auto;
+		}
+	}
+}

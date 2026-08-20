@@ -1,0 +1,116 @@
+---
+title: Haskell Is Not Startup-Friendly
+date: 2021-12-30 14:00:00 -07:00
+summary: May never be the popular choice
+cover: /images/context/haskell.webp
+coverAlt: A metallic rainbow artwork on a black background.
+---
+
+![Haskell cover art](/images/context/haskell.webp)
+
+(2018)
+
+Functional programming, especially Haskell, has completely reshaped how I think about software development. I’ve worked with a bunch of object-oriented languages, but Haskell just clicks differently. It's letting you write expressive code while catching a lot at compile time—so runtime surprises are rarer. Unlike a lot of other languages, it doesn’t demand endless error checking and defensive coding, so I can focus more on making my code do what I intend.
+
+In 2017, I had the chance to lead a Haskell team at Condé Nast International (北京), where we worked on backend projects for brands like Vogue, GQ, and a secret WIRED AI project. For "open-minded?" developers coming from languages like Java, Python, or C++, getting productive in Haskell takes a little time—usually two or three months with coaching and self-study. By the six-month mark, most developers feel comfortable in Haskell’s ecosystem and can tackle nearly any task. It’s true that Haskell’s abstractions can feel unusual at first, but once you get the hang of it, it cuts the mental juggling you’d typically do in other languages.
+
+One of Haskell’s strengths is how it lightens the cognitive load. In languages like C++ or Java, you’re constantly managing stuff like memory, object lifetimes, and performance hacks, all of which can slow down development and introduce tricky bugs. Haskell takes most of that off your plate. Its strong static typing and explicit handling of side effects can catch many classes of errors at compile time, so you spend less time worrying about weird bugs slipping through.
+
+
+**The Challenges of Using Haskell in Startups**
+
+It comes with some challenges—especially in a fast-moving startup.
+
+1. The Haskell ecosystem doesn’t have the same mature, plug-and-play libraries and frameworks you get with Python or JavaScript. That often means more building from scratch, which can slow you down under a tight deadline.
+Technical Hurdles
+
+2. Compilation Speed: Haskell’s compiler can be slow, which can feel painful when you’re iterating.
+
+3. Error Reporting: The compiler stops at the first error, so you might end up chasing issues one at a time instead of getting a full view of what needs fixing.
+
+4. Tooling: Compared to Python, Haskell’s tooling is still catching up. IDE support, debugging, and refactoring tools aren’t as mature, so working in Haskell can feel more manual.
+
+**Ecosystem Limitations**
+
+The library ecosystem can also be a drawback, especially if you’re working on enterprise-grade projects. Many libraries are incomplete or unmaintained, which is a risk if you’re relying on them for core functionality. As a team lead, I saw firsthand how quickly those gaps slow you down when you’re constantly troubleshooting or hunting for alternatives.
+
+Even with these challenges, I’m still a big believer in what Haskell brings to the table. Even if it’s not the default choice for startups, Haskell’s ideas—lazy evaluation, monads, and algebraic data types—have shaped the way other languages and frameworks are designed. Working with Haskell made me a better developer and changed how I think about coding.
+
+It may never be the popular choice, but its impact is lasting—and you can see functional programming show up across modern software.
+
+---
+
+### Note
+
+Haskell’s lazy evaluation and higher-order functions also make it easy to combine small functions to solve complex problems without tons of boilerplate code. Here are a few examples to show how this works:
+
+**Example 1: Filtering List Elements**
+
+```haskell
+data Person = Person { name :: String, age :: Int }
+
+people = [ Person "Alice" 25, Person "Bob" 32, Person "Charlie" 19 ]
+
+namesOver21 :: [Person] -> [String]
+namesOver21 = map name . filter ((>21) . age)
+
+main = print $ "Names over 21: " ++ show (namesOver21 people)
+```
+
+This defines `Person`, filters to people over 21, and maps their names into a new list. It’s a good example of how higher-order functions keep complex work concise and declarative.
+
+**Example 2: Leveraging Lazy Evaluation**
+
+```haskell
+-- Infinite sequence of natural numbers
+naturals :: [Integer]
+naturals = iterate (+1) 0
+
+-- Take elements from the infinite sequence until a number greater than 10 would be encountered
+takeWhileLessThan10 :: [Integer] -> [Integer]
+takeWhileLessThan10 = takeWhile (<= 10)
+
+main = print $ takeWhileLessThan10 naturals
+```
+
+Because Haskell is lazy, the program can generate and process an infinite sequence, but it stops as soon as the condition fails. This avoids unnecessary computation and shows how Haskell handles large data sets efficiently.
+
+**Example 3: Using Higher-Order Functions**
+
+```haskell
+-- Define a list of numbers
+numbers = [1..10]
+
+-- Use map to double each number in the list
+doubleNumbers :: [Integer] -> [Integer]
+doubleNumbers = map (*2)
+
+-- Use filter to keep only even numbers
+evenNumbers :: [Integer] -> [Integer]
+evenNumbers = filter even
+
+main = do
+    let doubled = doubleNumbers numbers
+    let evens = evenNumbers doubled
+    print $ "Doubled and filtered numbers: " ++ show evens
+```
+
+This shows how to combine `map` and `filter` to transform and filter data declaratively, without complex control flow.
+
+**Example 4: Harnessing Algebraic Data Types**
+
+
+```haskell
+data Tree a = Leaf a | Node (Tree a) (Tree a) deriving Show
+
+-- Function to count the number of nodes in a tree
+countNodes :: Tree a -> Int
+countNodes (Leaf _) = 1
+countNodes (Node left right) = 1 + countNodes left + countNodes right
+
+main = do
+    let tree = Node (Leaf "hello") (Node (Leaf "world") (Leaf "!"))
+    print $ "Number of nodes: " ++ show (countNodes tree)
+```
+
+This uses an algebraic data type to define a binary tree, and pattern matching gives you a clear way to traverse it.

@@ -1,0 +1,86 @@
+[
+	{
+		"id": "p01",
+		"intent": "exact-title",
+		"query": "AirPosture",
+		"gold": ["context/air"],
+		"note": "Post title matches query word-for-word"
+	},
+	{
+		"id": "p02",
+		"intent": "paraphrase",
+		"query": "which app fixes your sitting posture with AI",
+		"gold": ["context/air"],
+		"note": "No title words — semantic only"
+	},
+	{
+		"id": "p03",
+		"intent": "exact-title",
+		"query": "CoPod",
+		"gold": ["context/copod"],
+		"note": "Post title match"
+	},
+	{
+		"id": "p04",
+		"intent": "hybrid",
+		"query": "AI podcast app",
+		"gold": ["context/copod"],
+		"note": "'AI' in title, rest paraphrased"
+	},
+	{
+		"id": "p05",
+		"intent": "cross-lingual",
+		"query": "駭客任務 無我",
+		"gold": ["context/matrix"],
+		"note": "Post body is Chinese; CJK query with title words"
+	},
+	{
+		"id": "p06",
+		"intent": "paraphrase",
+		"query": "camera that edits and curates your photos automatically",
+		"gold": ["context/88mph"],
+		"note": "88MPH described by function, not name"
+	},
+	{
+		"id": "p07",
+		"intent": "paraphrase",
+		"query": "turning screenshots into searchable memory",
+		"gold": ["context/scm"],
+		"note": "SCM = screenshots as RAG"
+	},
+	{
+		"id": "p08",
+		"intent": "paraphrase",
+		"query": "why keeping secrets gives you power",
+		"gold": ["context/secret"],
+		"note": "Paraphrase of title"
+	},
+	{
+		"id": "p09",
+		"intent": "paraphrase",
+		"query": "startup waves versus tides analogy",
+		"gold": ["context/tides"],
+		"note": "Metaphor paraphrase"
+	},
+	{
+		"id": "p10",
+		"intent": "paraphrase",
+		"query": "essay on why consumer startups are worth building",
+		"gold": ["context/consumer"],
+		"note": "Paraphrase"
+	},
+	{
+		"id": "p11",
+		"intent": "paraphrase",
+		"query": "notes on a famous venture capital firm",
+		"gold": ["context/benchmark"],
+		"note": "Firm name implied, not stated"
+	},
+	{
+		"id": "p12",
+		"intent": "paraphrase",
+		"query": "how ideas spread through society like genes",
+		"gold": ["context/memetics"],
+		"note": "Societal mechanics paraphrase"
+	}
+]

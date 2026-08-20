@@ -1,0 +1,1309 @@
+{
+  "date": "2026-08-07",
+  "baseline": {
+    "queries": 30,
+    "mrr": 0.8055555555555556,
+    "p1": 0.7,
+    "p3": 0.8666666666666667,
+    "p5": 0.9333333333333333,
+    "hitRate": 1
+  },
+  "grid": [
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.45,
+          "semantic": 0.25,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8722222222222222,
+      "p1": 0.7666666666666667,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.15,
+          "keyword": 0.25,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8694444444444444,
+      "p1": 0.7666666666666667,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.825,
+      "p1": 0.7,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.825,
+      "p1": 0.7,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.825,
+      "p1": 0.7,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8222222222222222,
+      "p1": 0.7,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8222222222222222,
+      "p1": 0.7,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8222222222222222,
+      "p1": 0.7,
+      "p3": 1,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8194444444444444,
+      "p1": 0.7,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8194444444444444,
+      "p1": 0.7,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8194444444444444,
+      "p1": 0.7,
+      "p3": 0.9666666666666667,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8166666666666667,
+      "p1": 0.7,
+      "p3": 0.9333333333333333,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8166666666666667,
+      "p1": 0.7,
+      "p3": 0.9333333333333333,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8166666666666667,
+      "p1": 0.7,
+      "p3": 0.9333333333333333,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8122222222222223,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8122222222222223,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.7,
+          "semantic": 0.15,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8122222222222223,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8122222222222223,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8122222222222223,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.2,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8122222222222223,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8083333333333333,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8083333333333333,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8083333333333333,
+      "p1": 0.7,
+      "p3": 0.9,
+      "p5": 1,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8055555555555556,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8055555555555556,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8055555555555556,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.8014285714285714,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.8014285714285714,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.55,
+          "semantic": 0.25,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.8014285714285714,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 30,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7975396825396824,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7944841269841268,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7944841269841268,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7917063492063491,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7917063492063491,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.9333333333333333,
+      "hitRate": 1
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7897222222222221,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 0.9666666666666667
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7897222222222221,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 0.9666666666666667
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7897222222222221,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 0.9666666666666667
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7897222222222221,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9333333333333333,
+      "hitRate": 0.9666666666666667
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 60,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7869444444444443,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.9333333333333333,
+      "hitRate": 0.9666666666666667
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7822222222222222,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9,
+      "hitRate": 0.9333333333333333
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7822222222222222,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9,
+      "hitRate": 0.9333333333333333
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.4,
+          "semantic": 0.35,
+          "keyword": 0.2,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7822222222222222,
+      "p1": 0.7,
+      "p3": 0.8666666666666667,
+      "p5": 0.9,
+      "hitRate": 0.9333333333333333
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.775,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.8666666666666667,
+      "hitRate": 0.9
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.775,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.8666666666666667,
+      "hitRate": 0.9
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.5,
+          "semantic": 0.3,
+          "keyword": 0.15,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.775,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.8666666666666667,
+      "hitRate": 0.9
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 400
+      },
+      "queries": 30,
+      "mrr": 0.7722222222222223,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.8333333333333334,
+      "hitRate": 0.9
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 500
+      },
+      "queries": 30,
+      "mrr": 0.7722222222222223,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.8333333333333334,
+      "hitRate": 0.9
+    },
+    {
+      "config": {
+        "weights": {
+          "rrf": 0.6,
+          "semantic": 0.25,
+          "keyword": 0.1,
+          "priority": 0.05
+        },
+        "rrfK": 120,
+        "perDocChars": 700
+      },
+      "queries": 30,
+      "mrr": 0.7722222222222223,
+      "p1": 0.7,
+      "p3": 0.8333333333333334,
+      "p5": 0.8333333333333334,
+      "hitRate": 0.9
+    }
+  ]
+}

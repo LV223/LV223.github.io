@@ -1,0 +1,95 @@
+/* Prose overrides: gradient links, mark, essay reading view, mobile wrapping, tweet spacing fixes. */
+
+.prose a.gradient-link {
+	@apply font-semibold text-blue-600;
+}
+
+.dark .prose a.gradient-link {
+	@apply font-semibold;
+	color: var(--link-color);
+}
+
+/* Mark element styling */
+mark {
+	background-color: #fef08a; /* yellow-200 */
+	color: #000000;
+	padding: 0.125rem 0.25rem;
+	border-radius: 0.25rem;
+}
+
+.dark mark {
+	background-color: #ca8a04; /* yellow-600 */
+	color: #ffffff;
+}
+
+/* Ensure inline code wraps on mobile */
+.prose code {
+	word-wrap: break-word;
+	white-space: pre-wrap;
+}
+
+/* Wider reading: override Tailwind Typography internal max-width constraints */
+.prose img {
+	max-width: 100%;
+}
+
+/* Reader-friendly text wrapping for essay prose */
+.prose {
+	text-wrap: pretty;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+	text-wrap: balance;
+}
+
+/* Essay reading view: serif body, mono headings, fluid scale.
+   Unlayered so these win over @tailwindcss/typography defaults. */
+.prose p,
+.prose li {
+	font-family: var(--prose-font);
+	font-size: var(--prose-body-size);
+	line-height: var(--prose-body-leading);
+}
+.prose blockquote p {
+	font-style: italic;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+	font-family: var(--prose-mono-font);
+	line-height: var(--prose-heading-leading);
+	letter-spacing: -0.02em;
+}
+.prose pre,
+.prose code {
+	font-family: var(--prose-mono-font);
+}
+.prose pre {
+	font-size: 0.875em;
+}
+
+/* Mobile overflow prevention */
+@media (max-width: 768px) {
+	.prose {
+		overflow-wrap: break-word;
+		word-wrap: break-word;
+	}
+}
+
+/* Fix tweet spacing - remove all margins from tweet containers */
+.react-tweet-theme,
+.react-tweet-theme .root,
+.react-tweet-theme article {
+	margin: 0 !important;
+}
+
+/* Ensure tweet wrapper has no extra space */
+.not-prose:has(.react-tweet-theme) {
+	margin: 0 !important;
+	padding: 0 !important;
+}

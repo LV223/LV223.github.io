@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: true
+  esbuild: true
+  '@parcel/watcher': true
+  protobufjs: true
+  unrs-resolver: true
+  '@vercel/speed-insights': false
