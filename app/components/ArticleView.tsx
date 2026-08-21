@@ -20,7 +20,7 @@ const VIEW_CHANGED_EVENT = "lv223:article-view-changed";
 const PROSE =
 	"prose prose-lg prose-zinc mx-auto w-full dark:prose-invert prose-h1:tracking-tight prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-blue-400";
 
-const RETRO_PROSE = `${PROSE} p-2 sm:p-8`;
+const RETRO_PROSE = `${PROSE} p-2 sm:p-8 retro-prose`;
 
 const MODES = [
 	{ id: "reading" as const, label: "Reading", icon: IconBook2 },
@@ -34,7 +34,7 @@ export function ArticleView({
 	title: string;
 	children: ReactNode;
 }) {
-	const [mode, setMode] = useState<ArticleViewMode>("reading");
+	const [mode, setMode] = useState<ArticleViewMode>("retro");
 	const [progress, setProgress] = useState(0);
 	const pathname = usePathname();
 
@@ -143,7 +143,10 @@ export function ArticleView({
 					>
 						{/* Head strip */}
 						<div className="retro-screen-panel__head px-3 py-2 sm:px-4">
-							<span className="retro-post-card__led" aria-hidden="true" />
+							<span
+								className="retro-post-card__led"
+								aria-hidden="true"
+							/>
 							<span className="retro-screen-panel__title truncate">
 								~/context/{title}
 							</span>

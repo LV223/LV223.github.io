@@ -12,7 +12,7 @@ export const socialLinks: SocialLink[] = [
 
 export const siteConfig = {
 	name: "LV223",
-	description: "Software Developer & Designer",
+	description: "semi-habitable moon in the Zeta Reticuli system",
 	centralImage: {
 		src: "/images/projects/mac2.png",
 		alt: "LV223",

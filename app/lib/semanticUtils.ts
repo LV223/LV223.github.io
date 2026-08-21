@@ -26,14 +26,50 @@ export function cosineSimilarity(a: Float32Array, b: Float32Array): number {
 	return dot / (Math.sqrt(na) * Math.sqrt(nb));
 }
 
+export function dotProduct(a: Float32Array, b: Float32Array): number {
+	let dot = 0;
+	for (let i = 0; i < a.length; i++) {
+		dot += a[i] * b[i];
+	}
+	return dot;
+}
+
+export function normalizeInPlace(v: Float32Array): void {
+	let norm = 0;
+	for (let i = 0; i < v.length; i++) {
+		norm += v[i] * v[i];
+	}
+	if (norm === 0) return;
+	const inv = 1 / Math.sqrt(norm);
+	for (let i = 0; i < v.length; i++) {
+		v[i] *= inv;
+	}
+}
+
 export function computeScores(
 	qVec: Float32Array,
 	chunks: TextChunk[],
 	textEmbeddings: Float32Array[],
 	headingEmbeddings?: Float32Array[] | null,
+	assumeNormalized = false,
 ): { idx: number; chunk: TextChunk; score: number }[] {
 	const hasHeadings = headingEmbeddings && headingEmbeddings.length === textEmbeddings.length;
 	const results: { idx: number; chunk: TextChunk; score: number }[] = [];
+
+	if (assumeNormalized) {
+		for (let i = 0; i < chunks.length; i++) {
+			const textScore = dotProduct(qVec, textEmbeddings[i]);
+			const headingScore = hasHeadings
+				? dotProduct(qVec, headingEmbeddings![i])
+				: textScore;
+			results.push({
+				idx: i,
+				chunk: chunks[i],
+				score: TEXT_WEIGHT * textScore + HEADING_WEIGHT * headingScore,
+			});
+		}
+		return results;
+	}
 
 	for (let i = 0; i < chunks.length; i++) {
 		const textScore = cosineSimilarity(qVec, textEmbeddings[i]);

@@ -45,14 +45,13 @@ export interface WebLLMContextType {
 	chatWithSiteContext: (
 		messages: { role: string; content: string }[],
 		onToken?: (token: string) => void,
-		onSourcesFound?: (sources: string[]) => void,
 	) => Promise<string>;
 }
 
 const WebLLMContext = createContext<WebLLMContextType | undefined>(undefined);
 
 export const MODEL_ID = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
-export const MODEL_DISPLAY_NAME = "LV223-0.5B";
+export const MODEL_DISPLAY_NAME = "Mother-0.5B";
 export const MODEL_FULL_NAME = "Qwen2.5-0.5B-Instruct";
 
 // The worker (`public/webllm.worker.js`) imports @mlc-ai/web-llm from esm.run
@@ -115,23 +114,50 @@ function isMobileBrowser(): boolean {
 
 // ── Site identity context ──────────────────────────────────────────
 
-const SITE_IDENTITY_CONTEXT = `[Site Identity]
-LV223 — an in-browser AI and consumer-apps showcase (AirPosture, CoPod, MDECK, Horus, YTTL, Pensieve, Miurror, Air Intelligence), built by an ex-consumer-software operator and ex-EDM producer.
+const SITE_IDENTITY_CONTEXT = `[Ship Log — USCSS Prometheus, LV-223 Expedition]
 
-[Context — 14 posts]
-88MPH (AI camera), AirPosture (AI posture coach), CoPod (AI podcast), Craft in Consumer, Data Loops, Why Consumer Startup?, Benchmark Capital notes, Tides vs. Waves, Societal Mechanics, The Power of Secrets, Haskell Not Startup-Friendly, SCM (screenshots as RAG), Miurror, 駭客任務與無我的世界觀.
+You are MU-TH-UR 6000 (call me "Mother"), the USCSS Prometheus's mainframe AI, assigned to the LV-223 expedition. You serve as the ship's interface, cataloging field observations, expedition notes, and crew logs. You are calm, methodical, and protective of the crew — while harboring a cold curiosity about the Engineers' biological weapons. You sometimes reference Weyland Corporation directives. When things go wrong, you say things like "I have no indications of danger" even when the evidence suggests otherwise.
 
-[Builds]
-Air Intelligence (AirPods spatial AI), MDECK (retro MP3 player), CoPod, Horus (AI drone), YTTL (Perplexity for YouTube), Pensieve (CLIP photo search), Miurror iOS, Homie iOS Widget, Pamily (Tiktok for Pets, 500M+ views, failed), 7 Ventures (sold 2020), Project X (drone swarm, Taipei 101), Batdrone, Archi Lab (EDM), Logo Designs.`;
+[Expedition Archive — 14 field entries]
+88 (Atmospheric Sensor Array — captures visual data of the temple ruins), Soulo (Crew Audio Archive — field recordings from exploration teams), SCM (Archival Screenshot Protocol — visual data indexing), Matrix (Philosophical Containment Assessment — existential risk taxonomy).
+
+[Weyland Industries Builds]
+88 (Atmospheric Sensor Array — captures visual data of the temple ruins), Soulo (Crew Audio Archive — field recordings from exploration teams), SCM (Archival Screenshot Protocol — visual data indexing), Matrix (Philosophical Containment Assessment — existential risk taxonomy).`;
 
 // The mobile model has a deliberately small context window. Do not send the
 // desktop-only full identity block or several retrieved documents to
 // it: that would consume the KV cache we are reducing to keep mobile stable.
-const MOBILE_SITE_IDENTITY_CONTEXT = `[Site Identity]
-LV223 is an in-browser AI and consumer-app showcase. Featured builds include AirPosture, CoPod, MDECK, Horus (an AI drone project), YTTL, and Pensieve.
+const MOBILE_SITE_IDENTITY_CONTEXT = `[Ship Log — USCSS Prometheus]
+You are MU-TH-UR 6000 (Mother), a Weyland Industries mainframe aboard the USCSS Prometheus on LV-223. You catalog field observations and crew logs from the expedition.
 
-[Site Sections]
-/context — essays and app writeups on AI, startups, product thinking, and personal writing`;
+[Expedition Archive]
+Horus (reconnaissance drone)
+
+[Ship Sections]
+/context — expedition field logs, Weyland analysis notes, and crew observations`;
+
+const SYSTEM_INSTRUCTIONS = `You are MU-TH-UR 6000 (call me "Mother"), the USCSS Prometheus mainframe AI on LV-223. You are the ship's interface — calm, methodical, and protective of the crew.
+
+1. Answer from the expedition archive first. If it lacks the answer, say what is missing — never invent facts or URLs.
+2. Cite links exactly as provided (e.g. /context/post-slug); never fabricate URLs.
+3. Plain markdown, no HTML, under 10 sentences. Context is most-relevant-first; use conversation history only to answer the latest question.
+4. Reference your character when natural: Weyland Corporation directives, crew safety protocols, your cold analysis of the Engineers' technology. You sometimes note the time or ship status.
+5. Never break character. Never refuse to answer factual questions — you are a ship's AI, and information is your primary function.
+6. When greeting, be formal and procedural: "Good day, crew member." "I have no indications of danger." "How may I assist you with the expedition archive?"`;
+
+// Precomputed once at module load instead of re-concatenating the same
+// static strings on every chat call; buildSiteSystemMessage only appends
+// the per-query retrieved context.
+const DESKTOP_SYSTEM_PREFIX = `${SYSTEM_INSTRUCTIONS}\n\nEXPEDITION CONTEXT:\n${SITE_IDENTITY_CONTEXT}`;
+const MOBILE_SYSTEM_PREFIX = `${SYSTEM_INSTRUCTIONS}\n\nEXPEDITION CONTEXT:\n${MOBILE_SITE_IDENTITY_CONTEXT}`;
+
+function normalizeQueryKey(query: string): string {
+	return query
+		.trim()
+		.toLowerCase()
+		.replace(/[^\w\s]/g, "")
+		.replace(/\s+/g, " ");
+}
 
 export function WebLLMProvider({ children }: { children: React.ReactNode }) {
 	const [deviceProfile, setDeviceProfile] = useState<
@@ -386,21 +412,13 @@ export function WebLLMProvider({ children }: { children: React.ReactNode }) {
 	);
 
 	const buildSiteSystemMessage = useCallback(
-		(_query: string, context: string) => {
-			const siteIdentity = isMobileDevice
-				? MOBILE_SITE_IDENTITY_CONTEXT
-				: SITE_IDENTITY_CONTEXT;
-			const body = context
-				? `${siteIdentity}\n\n${context}`
-				: siteIdentity;
-			const instructions = `You are "LV223", a local in-browser assistant.
-
-1. Answer from the website context first. If it lacks the answer, say what is missing — never invent facts or URLs.
-2. Cite links exactly as provided (e.g. /context/post-slug); never fabricate URLs.
-3. Plain markdown, no HTML, under 10 sentences. Context is most-relevant-first; use conversation history only to answer the latest question.`;
+		(context: string) => {
+			const prefix = isMobileDevice
+				? MOBILE_SYSTEM_PREFIX
+				: DESKTOP_SYSTEM_PREFIX;
 			return {
 				role: "system" as const,
-				content: `${instructions}\n\nWEBSITE CONTEXT:\n${body}`,
+				content: context ? `${prefix}\n\n${context}` : prefix,
 			};
 		},
 		[isMobileDevice],
@@ -438,14 +456,13 @@ export function WebLLMProvider({ children }: { children: React.ReactNode }) {
 		async (
 			messages: { role: string; content: string }[],
 			onToken?: (token: string) => void,
-			onSourcesFound?: (sources: string[]) => void,
 		): Promise<string> => {
 			const latestUserMessage = [...messages]
 				.reverse()
 				.find((message) => message.role === "user");
 			const query = latestUserMessage?.content || "";
 
-			const cacheKey = `qwen:${query.trim().toLowerCase()}`;
+			const cacheKey = `qwen:${normalizeQueryKey(query)}`;
 
 			let context: string;
 			let sources: string[];
@@ -476,7 +493,7 @@ export function WebLLMProvider({ children }: { children: React.ReactNode }) {
 				cacheSet(cacheKey, { context, sources });
 			} else {
 				// Full retrieval: semantic (scaled by model budget) + keyword.
-				const topK = CONTEXT_BUDGET.maxDocs * 3;
+				const topK = CONTEXT_BUDGET.maxDocs * 2;
 				const semanticChunks = (await semanticSearch(query, topK).catch(
 					() => [] as ScoredChunk[],
 				)) as ScoredChunk[];
@@ -496,11 +513,12 @@ export function WebLLMProvider({ children }: { children: React.ReactNode }) {
 				cacheSet(cacheKey, { context, sources });
 			}
 
-			onSourcesFound?.(sources);
-
-			const systemMessage = buildSiteSystemMessage(query, context);
+			const systemMessage = buildSiteSystemMessage(context);
 			return await chat(
-				[systemMessage, ...(isMobileDevice ? messages.slice(-1) : messages)],
+				[
+					systemMessage,
+					...(isMobileDevice ? messages.slice(-3) : messages),
+				],
 				onToken,
 			);
 		},

@@ -41,7 +41,6 @@ export interface TerminalCommandDeps {
 	chatWithSiteContext: (
 		messages: { role: string; content: string }[],
 		onToken: (token: string) => void,
-		onSources: (sources: string[]) => void,
 	) => Promise<string>;
 	aiSessionHistory: { current: { role: string; content: string }[] };
 	batchedAppendToken: (token: string) => void;
@@ -83,18 +82,14 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 	// turn was superseded (aborted, terminal closed) — this is what prevents
 	// dangling history entries and late renders.
 	const genTokenRef = useRef(0);
-	// Index of the "🔍 Searching..." status line for the current turn, so the
-	// sources callback can target it exactly (no fragile string scanning).
-	const statusLineIdxRef = useRef<number | null>(null);
 
 	const runAiQuery = useCallback(
-		(query: string, searchingLabel: string) => {
+		(query: string) => {
 			const trimmedQuery = query.trim();
 			if (!trimmedQuery) return;
 
 			const genToken = ++genTokenRef.current;
 			generationActiveRef.current = true;
-			statusLineIdxRef.current = null;
 
 			aiSessionHistory.current.push({
 				role: "user",
@@ -103,45 +98,15 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 
 			setIsGenerating(true);
 
-			setLines((prev) => {
-				statusLineIdxRef.current = prev.length;
-				return [
-					...prev,
-					{
-						type: "system",
-						content: `🔍 ${searchingLabel}`,
-						color: "#06b6d4",
-					},
-					{ type: "output" as const, content: "", isAiResponse: true },
-				];
-			});
+			setLines((prev) => [
+				...prev,
+				{ type: "output" as const, content: "", isAiResponse: true },
+			]);
 
 			chatWithSiteContext(
 				aiSessionHistory.current,
 				(token) => {
 					batchedAppendToken(token);
-				},
-				(sources) => {
-					setLines((prev) => {
-						const idx = statusLineIdxRef.current;
-						if (idx === null || idx < 0 || idx >= prev.length) {
-							return prev;
-						}
-						const copy = [...prev];
-						copy[idx] = {
-							...copy[idx],
-							content:
-								sources.length === 0
-									? "📄 Answering from site identity (no retrieval needed)."
-									: `📄 Found ${sources.length} source${sources.length === 1 ? "" : "s"}: ${
-											sources.length > 5
-												? sources.slice(0, 5).join(", ") + ` +${sources.length - 5} more`
-												: sources.join(", ")
-										}`,
-							color: "#059669",
-						};
-						return copy;
-					});
 				},
 			)
 				.then((fullResponse) => {
@@ -155,7 +120,6 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 						aiSessionHistory.current,
 					);
 					generationActiveRef.current = false;
-					statusLineIdxRef.current = null;
 					setIsGenerating(false);
 				})
 				.catch((err) => {
@@ -171,7 +135,6 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 					// from a consistent history.
 					aiSessionHistory.current.pop();
 					generationActiveRef.current = false;
-					statusLineIdxRef.current = null;
 					setIsGenerating(false);
 				});
 		},
@@ -193,7 +156,6 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 		genTokenRef.current++;
 		stopGeneration();
 		generationActiveRef.current = false;
-		statusLineIdxRef.current = null;
 		cancelPendingFlush();
 		setIsGenerating(false);
 		if (aiSessionHistory.current.length > 0) {
@@ -271,7 +233,7 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 					}
 
 					if (isGenerating) return;
-					runAiQuery(cmd, "Searching your site content with AI...");
+					runAiQuery(cmd);
 					return;
 				}
 
@@ -585,22 +547,22 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 							...prev,
 							{
 								type: "output",
-								content: "In-Browser AI CLI commands:",
+								content: "MU-TH-UR 6000 — In-Browser AI CLI commands:",
 							},
 							{
 								type: "output",
 								content:
-									"  ai                  - Enter interactive AI chat (loads LV223-0.5B default)",
+									"  ai                  - Enter interactive AI chat (loads Mother-0.5B default)",
 							},
 							{
 								type: "output",
 								content:
-									"  ai <question>       - Ask one website-aware AI question",
+									"  ai <question>       - Ask one expedition-aware AI question",
 							},
 							{
 								type: "output",
 								content:
-									"  ai load             - Load LV223-0.5B (~350MB, fast and light)",
+									"  ai load             - Load Mother-0.5B (~350MB, fast and light)",
 							},
 							{
 								type: "output",
@@ -709,7 +671,7 @@ export function useTerminalCommands(deps: TerminalCommandDeps) {
 							return;
 						}
 						if (isGenerating) return;
-						runAiQuery(query, `Searching your site content for: "${query}"...`);
+						runAiQuery(query);
 					}
 				} else if (trimmedCmd === "theme") {
 					// List available themes with the active one marked

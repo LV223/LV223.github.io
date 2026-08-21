@@ -125,24 +125,31 @@ export const COMMANDS: Record<
 // without pulling this full data module, which imports allPosts.)
 export { TERMINAL_THEME_STORAGE_KEY, TERMINAL_THEMES, getStoredTerminalTheme } from "./theme";
 
-// Rainbow-colored ASCII art for "LV223"
+// Rainbow-colored ASCII art for "MU-TH-UR 6000" (two stacked blocks so the
+// full name fits the terminal width)
 export const WELCOME_ART_LINES = [
-	{ text: "  _       __   __   ____     ____     ____  ", color: "#ff6b6b" },
-	{ text: " | |      \\ \\ / /  |___ \\   |___ \\   |___ \\  ", color: "#feca57" },
-	{ text: " | |       \\ V /     __) |    __) |    __) |  ", color: "#48dbfb" },
-	{ text: " | |___    \\  /    / __/    / __/    / __/  ", color: "#ff9ff3" },
-	{ text: " |______|   \\/    |_____|   |_____|   |_____|  ", color: "#54a0ff" },
-	{ text: "                                              ", color: "#5f27cd" },
+	{ text: " __  __   _   _          _____   _   _          _   _   ____ ", color: "#ff6b6b" },
+	{ text: "|  \\/  | | | | |  ____  |_   _| | | | |  ____  | | | | |  _ \\", color: "#feca57" },
+	{ text: "| |\\/| | | | | | |____|   | |   | |_| | |____| | | | | | |_) |", color: "#48dbfb" },
+	{ text: "| |  | | | |_| |          | |   |  _  |        | |_| | |  _ <", color: "#ff9ff3" },
+	{ text: "|_|  |_|  \\___/           |_|   |_| |_|         \\___/  |_| \\_\\", color: "#54a0ff" },
+	{ text: "                                                              ", color: "#5f27cd" },
+	{ text: "                 __      ___     ___     ___                  ", color: "#ff6b6b" },
+	{ text: "                / /_    / _ \\   / _ \\   / _ \\                 ", color: "#feca57" },
+	{ text: "               | '_ \\  | | | | | | | | | | | |                ", color: "#48dbfb" },
+	{ text: "               | (_) | | |_| | | |_| | | |_| |                ", color: "#ff9ff3" },
+	{ text: "                \\___/   \\___/   \\___/   \\___/                 ", color: "#54a0ff" },
+	{ text: "                                                              ", color: "#5f27cd" },
 ];
 
-// Boot sequence messages for cyber-terminal effect
+// Boot sequence messages — USCSS Prometheus system initialization
 export const BOOT_SEQUENCE = [
-	{ content: "Initializing system...", delay: 50 },
-	{ content: "Loading kernel modules...", delay: 75 },
-	{ content: "Mounting file systems...", delay: 60 },
-	{ content: "Checking security protocols...", delay: 90 },
-	{ content: "Establishing secure connection...", delay: 100 },
-	{ content: "Decrypting welcome sequence...", delay: 125 },
+	{ content: "WEYLAND INDUSTRIES — MU-TH-UR 6000 MAINFRAME", delay: 50 },
+	{ content: "Initializing Mother core processes...", delay: 75 },
+	{ content: "Loading Engineer linguistic database...", delay: 60 },
+	{ content: "Decrypting LV-223 transmission logs...", delay: 90 },
+	{ content: "Establishing link to ship systems...", delay: 100 },
+	{ content: "Verifying expedition archive integrity...", delay: 125 },
 ];
 
 // Glitch characters for matrix effect

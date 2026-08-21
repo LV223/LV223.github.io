@@ -24,7 +24,6 @@ const chatImpl: {
 	current: null | ((
 		messages: unknown[],
 		onToken: (t: string) => void,
-		onSourcesFound: (s: string[]) => void,
 	) => Promise<string>);
 } = { current: null };
 
@@ -41,12 +40,12 @@ jest.mock("@/context/WebLLMContext", () => ({
 		unloadModel: jest.fn(),
 		stopGeneration: mockStopGeneration,
 		prewarmEmbeddings: jest.fn(),
-		chatWithSiteContext: (messages: unknown[], onToken: (t: string) => void, onSourcesFound: (s: string[]) => void) => {
-			if (chatImpl.current) return chatImpl.current(messages, onToken, onSourcesFound);
+		chatWithSiteContext: (messages: unknown[], onToken: (t: string) => void) => {
+			if (chatImpl.current) return chatImpl.current(messages, onToken);
 			return Promise.resolve("");
 		},
 	}),
-	MODEL_DISPLAY_NAME: "LV223-0.5B",
+	MODEL_DISPLAY_NAME: "Mother-0.5B",
 }));
 
 jest.mock(
@@ -133,12 +132,11 @@ describe("AI chat flow (glue: RetroTerminal x useTerminalCommands x WebLLM)", ()
 		fireEvent.submit(input.closest("form") as HTMLFormElement);
 	}
 
-	test("ai mode streams tokens into the output line with a sources line", async () => {
+	test("ai mode streams tokens into the output line", async () => {
 		await openAndBoot();
 
-		chatImpl.current = (messages, onToken, onSourcesFound) => {
+		chatImpl.current = (messages, onToken) => {
 			expect(messages).toEqual([{ role: "user", content: "what is your air posture app?" }]);
-			onSourcesFound(["AirPosture"]);
 			onToken("The ");
 			onToken("AirPosture ");
 			onToken("app corrects posture.");
@@ -148,7 +146,6 @@ describe("AI chat flow (glue: RetroTerminal x useTerminalCommands x WebLLM)", ()
 		chatQuery("what is your air posture app?");
 		flushTokenBatch();
 
-		expect(outputText()).toContain("📄 Found 1 source: AirPosture");
 		expect(outputText()).toContain("The AirPosture app corrects posture.");
 
 		// Generation ended: input re-enabled.
@@ -160,8 +157,7 @@ describe("AI chat flow (glue: RetroTerminal x useTerminalCommands x WebLLM)", ()
 		await openAndBoot();
 
 		let resolveChat!: (v: string) => void;
-		chatImpl.current = (_messages, onToken, onSourcesFound) => {
-			onSourcesFound(["AirPosture"]);
+		chatImpl.current = (_messages, onToken) => {
 			onToken("first ");
 			return new Promise<string>((res) => {
 				resolveChat = res;
@@ -250,7 +246,7 @@ describe("AI chat flow (glue: RetroTerminal x useTerminalCommands x WebLLM)", ()
 		await act(async () => {});
 
 		expect(outputText()).not.toContain("stale answer text");
-		expect(outputText()).toContain("LV223 Neural Engine v0.1");
+		expect(outputText()).toContain("USCSS Prometheus — MU-TH-UR 6000 Mainframe");
 		expect(aiInput()).toBeInTheDocument();
 	});
 

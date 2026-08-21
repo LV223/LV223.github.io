@@ -52,9 +52,9 @@ export const searchIndex: SearchItem[] = [
 	{
 		id: "home",
 		title: "Home",
-		description: "LV223 — in-browser AI and consumer-apps showcase",
+		description: "LV223 — semi-habitable moon in the Zeta Reticuli system",
 		content:
-			"LV223 is an in-browser AI and consumer-apps showcase with writing, apps, and builds.",
+			"LV223 is a semi-habitable moon in the Zeta Reticuli system with writing, apps, and builds.",
 		href: "/",
 		type: "page",
 		priority: 10,

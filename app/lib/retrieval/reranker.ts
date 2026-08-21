@@ -39,8 +39,10 @@ export function rerank(
 	const maxSem = Math.max(...candidates.map((c) => c.semanticScore), 1e-9);
 	const maxKw = Math.max(...candidates.map((c) => c.keywordScore), 1e-9);
 
+	const fusedById = new Map(fused.map((f) => [f.id, f]));
+
 	const scored = candidates.map((c) => {
-		const f = fused.find((x) => x.id === c.id);
+		const f = fusedById.get(c.id);
 		const rrfN = f ? f.rrf / maxRrf : 0;
 		const semN = c.semanticScore / maxSem;
 		const kwN = c.keywordScore / maxKw;

@@ -21,7 +21,7 @@ export function isNavigationQuery(query: string): boolean {
 	return NAVIGATION_RE.test(query);
 }
 
-const OWNER_NAME_RE = /lv223/i;
+const OWNER_NAME_RE = /lv223|mother|mu-th-ur|weyland|prometheus|engineer/i;
 
 const OWNER_IDENTITY_CUE_RE =
 	/(who|what|tell|about|describe|bio|background|info|know|owner|your|introduce|profile|work|experience|is|are)/i;

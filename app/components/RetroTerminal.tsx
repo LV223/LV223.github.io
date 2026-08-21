@@ -347,7 +347,7 @@ export function RetroTerminal({ isOpen, onClose, variant = "modal", active = fal
 				{ type: "system", content: "" },
 				{
 					type: "system",
-					content: "Welcome to LV223 Neural Engine v0.1",
+					content: "Welcome to USCSS Prometheus — MU-TH-UR 6000 Mainframe",
 					color: "#059669",
 				},
 				{

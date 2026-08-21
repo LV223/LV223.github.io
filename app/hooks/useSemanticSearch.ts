@@ -6,6 +6,7 @@ import {
 	computeScores,
 	diversityFilter,
 	toScoredChunks,
+	normalizeInPlace,
 	DIVERSITY_SIM_THRESHOLD,
 } from "@/lib/semanticUtils";
 
@@ -30,42 +31,10 @@ export function useSemanticSearch() {
 	const headingEmbeddingsRef = useRef<Float32Array[] | null>(null);
 	const queryCacheRef = useRef<Map<string, Float32Array>>(new Map());
 	const pendingRef = useRef<Map<string, { resolve: (v: any) => void; reject: (e: any) => void }>>(new Map());
-
-	useEffect(() => {
-		let cancelled = false;
-		Promise.all([
-			fetch(CHUNKS_URL).then((r) => r.json()),
-			fetch(EMBEDDINGS_URL)
-				.then((r) => r.arrayBuffer())
-				.catch(() => null),
-		])
-			.then(([data, embBuf]) => {
-				if (cancelled) return;
-				const c = data.chunks as TextChunk[];
-				setChunks(c);
-				chunksRef.current = c;
-
-				if (embBuf) {
-					const numChunks = new Int32Array(embBuf, 0, 1)[0];
-					const dim = new Int32Array(embBuf, 4, 1)[0];
-					const textBase = 8;
-					const headingBase = 8 + numChunks * dim * 4;
-					chunkEmbeddingsRef.current = Array.from(
-						{ length: numChunks },
-						(_, i) => new Float32Array(embBuf, textBase + i * dim * 4, dim),
-					);
-					headingEmbeddingsRef.current = Array.from(
-						{ length: numChunks },
-						(_, i) => new Float32Array(embBuf, headingBase + i * dim * 4, dim),
-					);
-				}
-			})
-			.catch((e) => {
-				if (cancelled) return;
-				setError(`Failed to load chunks: ${e.message}`);
-			});
-		return () => { cancelled = true; };
-	}, []);
+	// Shared in-flight promise for the chunks/embeddings fetch. Data is loaded
+	// lazily on the first search() call instead of on mount, so pages that
+	// never run retrieval never pay the network + parse cost.
+	const dataLoadRef = useRef<Promise<void> | null>(null);
 
 	useEffect(() => {
 		return () => {
@@ -73,6 +42,51 @@ export function useSemanticSearch() {
 				workerRef.current.terminate();
 			}
 		};
+	}, []);
+
+	const ensureDataLoaded = useCallback((): Promise<void> => {
+		if (!dataLoadRef.current) {
+			dataLoadRef.current = Promise.all([
+				fetch(CHUNKS_URL).then((r) => r.json()),
+				fetch(EMBEDDINGS_URL)
+					.then((r) => r.arrayBuffer())
+					.catch(() => null),
+			])
+				.then(([data, embBuf]) => {
+					const c = data.chunks as TextChunk[];
+					setChunks(c);
+					chunksRef.current = c;
+
+					if (embBuf) {
+						const numChunks = new Int32Array(embBuf, 0, 1)[0];
+						const dim = new Int32Array(embBuf, 4, 1)[0];
+						const textBase = 8;
+						const headingBase = 8 + numChunks * dim * 4;
+						chunkEmbeddingsRef.current = Array.from(
+							{ length: numChunks },
+							(_, i) => {
+								const v = new Float32Array(embBuf, textBase + i * dim * 4, dim);
+								normalizeInPlace(v);
+								return v;
+							},
+						);
+						headingEmbeddingsRef.current = Array.from(
+							{ length: numChunks },
+							(_, i) => {
+								const v = new Float32Array(embBuf, headingBase + i * dim * 4, dim);
+								normalizeInPlace(v);
+								return v;
+							},
+						);
+					}
+				})
+				.catch((e) => {
+					dataLoadRef.current = null;
+					setError(`Failed to load chunks: ${e.message}`);
+					throw e;
+				});
+		}
+		return dataLoadRef.current;
 	}, []);
 
 	const sendToWorker = useCallback((data: WorkerRequest): Promise<WorkerResponse> => {
@@ -141,14 +155,25 @@ export function useSemanticSearch() {
 
 	const search = useCallback(
 		async (query: string, topK = 20): Promise<ScoredChunk[]> => {
-			if (!query.trim() || chunksRef.current.length === 0) return [];
+			if (!query.trim()) return [];
+
+			try {
+				await ensureDataLoaded();
+			} catch {
+				return [];
+			}
+
+			if (chunksRef.current.length === 0) return [];
 
 			const trimmedQuery = query.trim().toLowerCase();
 			const cacheKey = trimmedQuery.slice(0, 128);
 
 			let qVec = queryCacheRef.current.get(cacheKey);
 
-			if (!qVec) {
+			if (qVec) {
+				queryCacheRef.current.delete(cacheKey);
+				queryCacheRef.current.set(cacheKey, qVec);
+			} else {
 				if (!workerRef.current) {
 					await initModel();
 					if (!workerRef.current) return [];
@@ -163,6 +188,7 @@ export function useSemanticSearch() {
 
 				if (!result.embeddings || !result.embeddings[0]) return [];
 				qVec = new Float32Array(result.embeddings[0]);
+				normalizeInPlace(qVec);
 
 				queryCacheRef.current.set(cacheKey, qVec);
 				if (queryCacheRef.current.size > QUERY_CACHE_MAX) {
@@ -176,7 +202,7 @@ export function useSemanticSearch() {
 
 			if (!chunkEmbs || chunkEmbs.length === 0) return [];
 
-			const scored = computeScores(qVec, chunksRef.current, chunkEmbs, headingEmbs);
+			const scored = computeScores(qVec, chunksRef.current, chunkEmbs, headingEmbs, true);
 			const filtered = diversityFilter(
 				scored,
 				chunkEmbs,
@@ -187,7 +213,7 @@ export function useSemanticSearch() {
 
 			return toScoredChunks(filtered);
 		},
-		[initModel, sendToWorker],
+		[ensureDataLoaded, initModel, sendToWorker],
 	);
 
 	return {

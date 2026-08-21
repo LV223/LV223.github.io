@@ -277,7 +277,9 @@
 	.crt-window--terminal,
 	.retro-context-bar,
 	.retro-top-bar,
-	.retro-desktop-shell {
+	.retro-desktop-shell,
+	.retro-screen-panel,
+	.retro-view-switch {
 		--term-fg: #caffbd;
 		--term-accent: #8cf8ff;
 		--term-boot: #79ff9a;
@@ -290,15 +292,15 @@
 		--term-glow-soft: rgba(91, 255, 136, 0.12);
 		--term-screen-bg: radial-gradient(
 			ellipse at 50% 48%,
-			rgba(23, 71, 42, 0.82) 0%,
-			rgba(6, 31, 18, 0.96) 54%,
-			#020604 100%
+			rgba(14, 44, 26, 0.88) 0%,
+			rgba(4, 20, 12, 0.97) 54%,
+			#010302 100%
 		);
 		--term-screen-vignette: radial-gradient(
 			ellipse at 50% 47%,
-			rgba(25, 74, 40, 0.2) 0%,
-			rgba(2, 17, 9, 0.04) 48%,
-			rgba(0, 0, 0, 0.58) 100%
+			rgba(16, 48, 28, 0.24) 0%,
+			rgba(1, 10, 5, 0.06) 48%,
+			rgba(0, 0, 0, 0.7) 100%
 		);
 		--term-head-border: rgba(144, 255, 169, 0.16);
 		--term-head-bg: linear-gradient(
@@ -312,7 +314,9 @@
 	.crt-window--terminal[data-term-theme="amber"],
 	.retro-context-bar[data-term-theme="amber"],
 	.retro-top-bar[data-term-theme="amber"],
-	.retro-desktop-shell[data-term-theme="amber"] {
+	.retro-desktop-shell[data-term-theme="amber"],
+	.retro-screen-panel[data-term-theme="amber"],
+	.retro-view-switch[data-term-theme="amber"] {
 		--term-fg: #ffce8a;
 		--term-accent: #ffd27f;
 		--term-boot: #ffb000;
@@ -347,7 +351,9 @@
 	.crt-window--terminal[data-term-theme="ibm"],
 	.retro-context-bar[data-term-theme="ibm"],
 	.retro-top-bar[data-term-theme="ibm"],
-	.retro-desktop-shell[data-term-theme="ibm"] {
+	.retro-desktop-shell[data-term-theme="ibm"],
+	.retro-screen-panel[data-term-theme="ibm"],
+	.retro-view-switch[data-term-theme="ibm"] {
 		--term-fg: #aef3ff;
 		--term-accent: #5fd7ff;
 		--term-boot: #5fd7ff;
@@ -383,7 +389,9 @@
 	.crt-window--terminal[data-term-theme="dracula"],
 	.retro-context-bar[data-term-theme="dracula"],
 	.retro-top-bar[data-term-theme="dracula"],
-	.retro-desktop-shell[data-term-theme="dracula"] {
+	.retro-desktop-shell[data-term-theme="dracula"],
+	.retro-screen-panel[data-term-theme="dracula"],
+	.retro-view-switch[data-term-theme="dracula"] {
 		--term-fg: #f8f8f2;
 		--term-accent: #8be9fd;
 		--term-boot: #50fa7b;
@@ -421,7 +429,9 @@
 	.crt-window--terminal[data-term-theme="mono"],
 	.retro-context-bar[data-term-theme="mono"],
 	.retro-top-bar[data-term-theme="mono"],
-	.retro-desktop-shell[data-term-theme="mono"] {
+	.retro-desktop-shell[data-term-theme="mono"],
+	.retro-screen-panel[data-term-theme="mono"],
+	.retro-view-switch[data-term-theme="mono"] {
 		--term-fg: #e6e6e6;
 		--term-accent: #ffffff;
 		--term-boot: #cfcfcf;
@@ -1040,6 +1050,7 @@
 
 	/* ── Brand plate (shared) ── */
 	.crt-brand-plate {
+		white-space: nowrap;
 		border: 1px solid rgba(0, 0, 0, 0.38);
 		border-radius: 0.25rem;
 		background: linear-gradient(
@@ -2016,19 +2027,19 @@
 		background-image:
 			repeating-linear-gradient(
 				to bottom,
-				rgba(255, 255, 255, 0.035) 0,
-				rgba(255, 255, 255, 0.035) 1px,
-				rgba(0, 0, 0, 0.24) 2px,
-				rgba(0, 0, 0, 0.24) 4px
+				rgba(255, 255, 255, 0.015) 0,
+				rgba(255, 255, 255, 0.015) 1px,
+				rgba(0, 0, 0, 0.16) 2px,
+				rgba(0, 0, 0, 0.16) 4px
 			),
 			repeating-linear-gradient(
 				90deg,
-				rgba(255, 65, 65, 0.04) 0,
-				rgba(255, 65, 65, 0.04) 1px,
-				rgba(92, 255, 127, 0.045) 1px,
-				rgba(92, 255, 127, 0.045) 2px,
-				rgba(80, 180, 255, 0.04) 2px,
-				rgba(80, 180, 255, 0.04) 3px
+				rgba(255, 65, 65, 0.025) 0,
+				rgba(255, 65, 65, 0.025) 1px,
+				rgba(92, 255, 127, 0.03) 1px,
+				rgba(92, 255, 127, 0.03) 2px,
+				rgba(80, 180, 255, 0.025) 2px,
+				rgba(80, 180, 255, 0.025) 3px
 			);
 	}
 
@@ -2040,20 +2051,20 @@
 		pointer-events: none;
 		background: radial-gradient(
 				ellipse at 34% 14%,
-				rgba(255, 255, 255, 0.18) 0%,
-				rgba(255, 255, 255, 0.08) 13%,
+				rgba(255, 255, 255, 0.12) 0%,
+				rgba(255, 255, 255, 0.05) 13%,
 				transparent 34%
 			),
 			linear-gradient(
 				112deg,
 				transparent 0%,
 				transparent 18%,
-				rgba(196, 255, 213, 0.1) 26%,
+				rgba(196, 255, 213, 0.06) 26%,
 				transparent 44%,
 				transparent 100%
 			);
 		mix-blend-mode: screen;
-		opacity: 0.8;
+		opacity: 0.45;
 	}
 
 	/* CRT panel header strip */
@@ -2066,10 +2077,10 @@
 		border-bottom: 1px solid var(--term-head-border);
 		background: var(--term-head-bg, linear-gradient(
 			to bottom,
-			rgba(190, 255, 204, 0.08),
-			rgba(10, 35, 18, 0.06)
+			rgba(120, 180, 130, 0.06),
+			rgba(6, 22, 12, 0.08)
 		));
-		box-shadow: inset 0 1px 0 var(--term-head-shadow, rgba(98, 255, 134, 0.06));
+		box-shadow: inset 0 1px 0 var(--term-head-shadow, rgba(60, 180, 80, 0.04));
 	}
 
 	.retro-screen-panel__title {
@@ -2089,10 +2100,10 @@
 		isolation: isolate;
 		overflow: hidden;
 		border: 1px solid var(--term-head-border);
-		background: var(--term-screen-bg, #020604);
+		background: var(--term-screen-bg, #010302);
 		box-shadow:
 			inset 0 0 18px var(--term-glow-strong),
-			inset 0 0 64px rgba(0, 0, 0, 0.7),
+			inset 0 0 64px rgba(0, 0, 0, 0.78),
 			4px 4px 0 rgba(0, 0, 0, 0.55),
 			0 0 26px var(--term-glow-soft);
 		transition:
@@ -2119,10 +2130,10 @@
 		pointer-events: none;
 		background-image: repeating-linear-gradient(
 			to bottom,
-			rgba(255, 255, 255, 0.03) 0,
-			rgba(255, 255, 255, 0.03) 1px,
-			rgba(0, 0, 0, 0.2) 2px,
-			rgba(0, 0, 0, 0.2) 4px
+			rgba(255, 255, 255, 0.015) 0,
+			rgba(255, 255, 255, 0.015) 1px,
+			rgba(0, 0, 0, 0.12) 2px,
+			rgba(0, 0, 0, 0.12) 4px
 		);
 	}
 
@@ -2147,12 +2158,12 @@
 		inset: 0;
 		pointer-events: none;
 		background:
-			linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 45%),
+			linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 45%),
 			var(--term-screen-vignette, radial-gradient(
 				ellipse at 50% 47%,
-				rgba(25, 74, 40, 0.2) 0%,
-				rgba(2, 17, 9, 0.04) 48%,
-				rgba(0, 0, 0, 0.58) 100%
+				rgba(16, 48, 28, 0.24) 0%,
+				rgba(1, 10, 5, 0.06) 48%,
+				rgba(0, 0, 0, 0.7) 100%
 			));
 	}
 
@@ -2271,10 +2282,10 @@
 		pointer-events: none;
 		background-image: repeating-linear-gradient(
 			to bottom,
-			rgba(255, 255, 255, 0.035) 0,
-			rgba(255, 255, 255, 0.035) 1px,
-			rgba(0, 0, 0, 0.24) 2px,
-			rgba(0, 0, 0, 0.24) 4px
+			rgba(255, 255, 255, 0.02) 0,
+			rgba(255, 255, 255, 0.02) 1px,
+			rgba(0, 0, 0, 0.13) 2px,
+			rgba(0, 0, 0, 0.13) 4px
 		);
 	}
 
@@ -2334,19 +2345,19 @@
 		background-image:
 			repeating-linear-gradient(
 				to bottom,
-				rgba(255, 255, 255, 0.035) 0,
-				rgba(255, 255, 255, 0.035) 1px,
-				rgba(0, 0, 0, 0.24) 2px,
-				rgba(0, 0, 0, 0.24) 4px
+				rgba(255, 255, 255, 0.02) 0,
+				rgba(255, 255, 255, 0.02) 1px,
+				rgba(0, 0, 0, 0.13) 2px,
+				rgba(0, 0, 0, 0.13) 4px
 			),
 			repeating-linear-gradient(
 				90deg,
-				rgba(255, 65, 65, 0.04) 0,
-				rgba(255, 65, 65, 0.04) 1px,
-				rgba(92, 255, 127, 0.045) 1px,
-				rgba(92, 255, 127, 0.045) 2px,
-				rgba(80, 180, 255, 0.04) 2px,
-				rgba(80, 180, 255, 0.04) 3px
+				rgba(255, 65, 65, 0.03) 0,
+				rgba(255, 65, 65, 0.03) 1px,
+				rgba(92, 255, 127, 0.035) 1px,
+				rgba(92, 255, 127, 0.035) 2px,
+				rgba(80, 180, 255, 0.03) 2px,
+				rgba(80, 180, 255, 0.03) 3px
 			);
 	}
 
@@ -2524,4 +2535,123 @@
 	.retro-view-switch__key:focus-visible {
 		outline: 2px solid var(--term-accent);
 		outline-offset: 2px;
+	}
+
+	/* ── Retro prose: article body inside a CRT screen panel ──
+	   Retro mode (ArticleView) overrides Tailwind Typography's default
+	   palette so body text, headings, links and code render in the
+	   terminal's --term-* tokens. `!important` is required because these
+	   rules are imported before prose.css and the @tailwind layers, and
+	   equal-specificity unlayered rules lose to later source order. */
+
+	.retro-screen-panel[data-term-theme] {
+		/* sugar-high token palette follows the CRT theme */
+		--sh-class: color-mix(in srgb, var(--term-accent) 85%, var(--term-fg));
+		--sh-identifier: var(--term-fg);
+		--sh-sign: color-mix(in srgb, var(--term-fg) 62%, transparent);
+		--sh-string: color-mix(in srgb, var(--term-accent) 72%, var(--term-fg));
+		--sh-keyword: var(--term-error);
+		--sh-comment: color-mix(in srgb, var(--term-fg) 52%, transparent);
+		--sh-jsxliterals: color-mix(in srgb, var(--term-system) 78%, var(--term-fg));
+	}
+
+	.retro-screen-panel .retro-prose {
+		/* Tailwind Typography tokens — both plain and invert variants so
+		   the article reads correctly regardless of site light/dark mode */
+		--tw-prose-body: var(--term-fg);
+		--tw-prose-headings: var(--term-fg);
+		--tw-prose-links: var(--term-accent);
+		--tw-prose-bold: var(--term-fg);
+		--tw-prose-bullets: var(--term-accent);
+		--tw-prose-numbers: var(--term-accent);
+		--tw-prose-quotes: var(--term-fg);
+		--tw-prose-quote-borders: var(--term-accent);
+		--tw-prose-captions: var(--term-fg);
+		--tw-prose-code: var(--term-accent);
+		--tw-prose-code-bg: color-mix(in srgb, var(--term-glow-soft) 45%, transparent);
+		--tw-prose-hr: var(--term-head-border);
+		--tw-prose-th-borders: var(--term-head-border);
+		--tw-prose-td-borders: var(--term-head-border);
+		--tw-prose-invert-body: var(--term-fg);
+		--tw-prose-invert-headings: var(--term-fg);
+		--tw-prose-invert-links: var(--term-accent);
+		--tw-prose-invert-bold: var(--term-fg);
+		--tw-prose-invert-bullets: var(--term-accent);
+		--tw-prose-invert-numbers: var(--term-accent);
+		--tw-prose-invert-quotes: var(--term-fg);
+		--tw-prose-invert-quote-borders: var(--term-accent);
+		--tw-prose-invert-captions: var(--term-fg);
+		--tw-prose-invert-code: var(--term-accent);
+		--tw-prose-invert-code-bg: color-mix(in srgb, var(--term-glow-soft) 45%, transparent);
+		--tw-prose-invert-hr: var(--term-head-border);
+		--tw-prose-invert-th-borders: var(--term-head-border);
+		--tw-prose-invert-td-borders: var(--term-head-border);
+
+		color: var(--term-fg) !important;
+	}
+
+	/* Body text — faint phosphor wash, keeping contrast high */
+	.retro-screen-panel .retro-prose p,
+	.retro-screen-panel .retro-prose li {
+		text-shadow: 0 0 8px var(--term-glow-soft);
+	}
+
+	/* Headings — the panel's title glow */
+	.retro-screen-panel .retro-prose h1,
+	.retro-screen-panel .retro-prose h2,
+	.retro-screen-panel .retro-prose h3,
+	.retro-screen-panel .retro-prose h4,
+	.retro-screen-panel .retro-prose h5,
+	.retro-screen-panel .retro-prose h6 {
+		color: var(--term-fg) !important;
+		text-shadow:
+			0 0 3px var(--term-glow-strong),
+			0 0 12px var(--term-glow-soft);
+	}
+
+	/* Links — accent hue, on hover brighten + underline (kept from PROSE) */
+	.retro-screen-panel .retro-prose a,
+	.retro-screen-panel .retro-prose a.gradient-link {
+		color: var(--term-accent) !important;
+		text-shadow: 0 0 4px color-mix(in srgb, var(--term-accent) 30%, transparent);
+	}
+
+	.retro-screen-panel .retro-prose a:hover,
+	.retro-screen-panel .retro-prose a.gradient-link:hover {
+		color: color-mix(in srgb, var(--term-accent) 78%, var(--term-fg)) !important;
+	}
+
+	/* Strong / em — keep prose weights, add a touch of phosphor light */
+	.retro-screen-panel .retro-prose strong {
+		text-shadow: 0 0 6px var(--term-glow-soft);
+	}
+
+	/* Blockquotes — accent border, body text */
+	.retro-screen-panel .retro-prose blockquote {
+		border-left-color: color-mix(in srgb, var(--term-accent) 55%, transparent) !important;
+	}
+
+	/* Inline code chips — glass-dark chip with term-colored text */
+	.retro-screen-panel .retro-prose :not(pre) > code {
+		text-shadow: 0 0 6px var(--term-glow-soft);
+	}
+
+	/* CustomPre code blocks — full CRT glass, not light/dark card */
+	.retro-screen-panel .retro-prose .not-prose:has(pre) {
+		border-color: var(--term-head-border) !important;
+		background: rgba(0, 0, 0, 0.35) !important;
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.04),
+			inset 0 -1px 4px rgba(0, 0, 0, 0.5) !important;
+	}
+
+	.retro-screen-panel .retro-prose .not-prose:has(pre) > div {
+		border-color: color-mix(in srgb, var(--term-glow-strong) 40%, transparent) !important;
+		background: var(--term-screen-bg, #020604) !important;
+		box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6) !important;
+	}
+
+	.retro-screen-panel .retro-prose pre {
+		color: var(--term-fg) !important;
+		text-shadow: 0 0 6px var(--term-glow-soft);
 	}

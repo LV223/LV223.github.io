@@ -304,7 +304,7 @@ export function TerminalShell({
 							<div className="flex items-center gap-2">
 								<span className="crt-status-led" data-booting={!showInput || undefined} />
 								<span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#a9ffbf]/75 sm:text-[11px]">
-									LV223 Neural Engine
+									USCSS Prometheus — MU-TH-UR 6000
 								</span>
 							</div>								<span
 									data-booting={!showInput || undefined}
@@ -429,7 +429,7 @@ export function TerminalShell({
 			</div>
 
 			<div className="crt-window__deck">
-				<div className="crt-brand-plate">LV223</div>
+				<div className="crt-brand-plate">Weyland-Yutani</div>
 				<div className="crt-vent-slots" aria-hidden="true">
 					<span />
 					<span />

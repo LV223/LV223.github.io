@@ -27,20 +27,6 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 		return () => mq.removeEventListener("change", update);
 	}, []);
 
-	// Global cmd+k keyboard shortcut - available on all pages
-	useEffect(() => {
-		const handleKeyDown = (e: KeyboardEvent) => {
-			// Check for Cmd+K (Mac) or Ctrl+K (Windows/Linux)
-			if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-				e.preventDefault();
-				setShowCommandPalette((prev) => !prev);
-			}
-		};
-
-		document.addEventListener("keydown", handleKeyDown);
-		return () => document.removeEventListener("keydown", handleKeyDown);
-	}, []);
-
 	// Listen for custom event to open retro terminal from homepage clicks.
 	// Ignored on touch devices — the terminal is disabled on mobile.
 	useEffect(() => {

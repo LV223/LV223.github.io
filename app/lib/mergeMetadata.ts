@@ -36,7 +36,7 @@ export default function mergeMetadata({
 		openGraph: {
 			siteName: "LV223",
 			title: title ?? "LV223",
-			description: description ?? "My code sometimes works.",
+			description: description ?? "semi-habitable moon in the Zeta Reticuli system",
 			images: {
 				url: resolvedImage,
 				alt:
@@ -44,7 +44,7 @@ export default function mergeMetadata({
 					"Text reading 'LV223' on a blue to purple gradient background.",
 			},
 		},
-		description: description ?? "My code sometimes works.",
+		description: description ?? "semi-habitable moon in the Zeta Reticuli system",
 		twitter: {
 			title: title ?? "LV223",
 			card: "summary_large_image",
@@ -69,7 +69,7 @@ function resolveBaseUrl() {
 		(process.env.VERCEL_PROJECT_PRODUCTION_URL
 			? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
 			: undefined) ||
-		"https://allenv0.github.io";
+		"https://lv223.github.io";
 	return envUrl.replace(/\/+$/, "");
 }
 

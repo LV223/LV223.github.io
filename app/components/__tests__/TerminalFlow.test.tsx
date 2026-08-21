@@ -38,7 +38,6 @@ const chatImpl: {
 	current: null | ((
 		messages: unknown[],
 		onToken: (t: string) => void,
-		onSourcesFound: (s: string[]) => void,
 	) => Promise<string>);
 } = { current: null };
 // Every messages array handed to chatImpl, in call order.
@@ -60,18 +59,17 @@ jest.mock("@/context/WebLLMContext", () => ({
 		chatWithSiteContext: (
 			messages: unknown[],
 			onToken: (t: string) => void,
-			onSourcesFound: (s: string[]) => void,
 		) => {
 			// Deep-copy: the terminal hands over its live session array, which
 			// keeps mutating after the call returns (assistant turn appended).
 			// Production reads it synchronously; the snapshot preserves what
 			// each call actually saw.
 			receivedMessages.push(JSON.parse(JSON.stringify(messages)));
-			if (chatImpl.current) return chatImpl.current(messages, onToken, onSourcesFound);
+			if (chatImpl.current) return chatImpl.current(messages, onToken);
 			return Promise.resolve("");
 		},
 	}),
-	MODEL_DISPLAY_NAME: "LV223-0.5B",
+	MODEL_DISPLAY_NAME: "Mother-0.5B",
 }));
 
 jest.mock(
@@ -213,9 +211,9 @@ describe("Terminal flow — detailed end-to-end", () => {
 			await openAndBoot();
 
 			const out = outputText();
-			expect(out).toContain("Initializing system...");
-			expect(out).toContain("Loading kernel modules...");
-			expect(out).toContain("LV223 Neural Engine v0.1");
+		expect(out).toContain("Initializing Mother core processes...");
+		expect(out).toContain("Loading Engineer linguistic database...");
+		expect(out).toContain("USCSS Prometheus — MU-TH-UR 6000 Mainframe");
 			expect(out).toContain('Type "help" for available commands.');
 			// jsdom has no navigator.gpu — the honest banner.
 			expect(out).toContain("WebGPU not detected. Browser-based AI is unavailable.");
@@ -252,9 +250,9 @@ describe("Terminal flow — detailed end-to-end", () => {
 			await act(async () => {});
 
 			const out = outputText();
-			expect(out).toContain(
-				"[AI] LV223-0.5B successfully loaded!",
-			);
+		expect(out).toContain(
+			"[AI] Mother-0.5B successfully loaded!",
+		);
 			expect(out).toContain("Entering AI Interactive Mode. Type your message below.");
 			expect(aiInput()).toBeInTheDocument();
 		});
@@ -263,7 +261,7 @@ describe("Terminal flow — detailed end-to-end", () => {
 			await openAndBoot();
 			// Any stray re-render (e.g. a source-setter during boot) must not
 			// restart the boot sequence.
-			expect(outputText().split("Initializing system...").length - 1).toBe(1);
+			expect(outputText().split("Initializing Mother core processes...").length - 1).toBe(1);
 		});
 	});
 
@@ -363,7 +361,7 @@ describe("Terminal flow — detailed end-to-end", () => {
 			typeAndSubmit("ai status");
 			const out = outputText();
 			expect(out).toContain("AI Status: Not loaded");
-			expect(out).toContain("Model: LV223-0.5B");
+			expect(out).toContain("Model: Mother-0.5B");
 			expect(out).toContain("Session: 0 msgs (~0 tok)");
 		});
 
@@ -371,13 +369,13 @@ describe("Terminal flow — detailed end-to-end", () => {
 			const utils = await openAndBoot();
 
 			typeAndSubmit("ai help");
-			expect(outputText()).toContain("In-Browser AI CLI commands:");
+			expect(outputText()).toContain("MU-TH-UR 6000 — In-Browser AI CLI commands:");
 			expect(outputText()).toContain("ai <question>");
 
 			typeAndSubmit("ai load");
-			expect(outputText()).toContain(
-				"Loading LV223-0.5B... (progress shown above)",
-			);
+		expect(outputText()).toContain(
+			"Loading Mother-0.5B... (progress shown above)",
+		);
 			expect(mockLoadModel).toHaveBeenCalled();
 
 			typeAndSubmit("ai unload");
@@ -481,21 +479,6 @@ describe("Terminal flow — detailed end-to-end", () => {
 				role: "user",
 				content: "next question",
 			});
-		});
-
-		it("truncates the sources line past 5 sources (+N more)", async () => {
-			await openAiBoot();
-
-			chatImpl.current = (_m, _onToken, onSourcesFound) => {
-				onSourcesFound(["a", "b", "c", "d", "e", "f", "g"]);
-				return Promise.resolve("done");
-			};
-
-			chatQuery("list everything");
-			flushTokenBatch();
-			await act(async () => {});
-
-			expect(outputText()).toContain("📄 Found 7 sources: a, b, c, d, e +2 more");
 		});
 
 		it("ignores submits while a generation is in flight (single-flight)", async () => {
@@ -656,10 +639,11 @@ describe("Terminal flow — detailed end-to-end", () => {
 			const out = outputText();
 			expect(out).not.toContain("late tokens");
 			expect(out).not.toContain("half");
-			expect(out).toContain("LV223 Neural Engine v0.1");
-			expect(aiInput()).toBeInTheDocument();
-		});
+		expect(out).toContain("USCSS Prometheus — MU-TH-UR 6000 Mainframe");
+		expect(aiInput()).toBeInTheDocument();
 	});
+	});
+
 
 	describe("terminal markdown rendering (AI responses)", () => {
 		async function renderAiResponse(content: string) {

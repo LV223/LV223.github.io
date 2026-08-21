@@ -58,7 +58,7 @@ jest.mock("@/context/WebLLMContext", () => ({
 		prewarmEmbeddings: mockPrewarmEmbeddings,
 		chatWithSiteContext: jest.fn().mockResolvedValue(""),
 	}),
-	MODEL_DISPLAY_NAME: "LV223-0.5B",
+	MODEL_DISPLAY_NAME: "Mother-0.5B",
 }));
 
 // Mock allPosts (used by RetroTerminal) — virtual because it imports from @content-collections
@@ -402,7 +402,7 @@ describe("CRT CSS Refactoring - RetroTerminal (terminal variant)", () => {
 		}, { timeout: 5000, interval: 100 });
 
 		expect(
-			screen.getByText(/Welcome to LV223 Neural Engine/i),
+			screen.getByText(/Welcome to USCSS Prometheus/i),
 		).toBeInTheDocument();
 	});
 });	describe("RetroTerminal - lazy embedding prewarm", () => {
