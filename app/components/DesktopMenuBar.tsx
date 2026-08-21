@@ -2,10 +2,9 @@
 
 import { useState, useEffect } from "react";
 import {
-	IconWifi,
+	IconSatellite,
 	IconCommand,
 	IconTerminal2,
-	IconVolume,
 	IconAlienFilled,
 } from "@tabler/icons-react";
 import { getStoredTerminalTheme } from "@/components/retro-terminal/theme";
@@ -175,18 +174,11 @@ export function DesktopMenuBar() {
 
 			{/* Right Side: Simulated system details + clock */}
 			<div className="flex items-center gap-3">
-				{/* Simulated WiFi */}
-				<IconWifi
+				{/* Simulated Satellite Uplink */}
+				<IconSatellite
 					size={15}
 					className="retro-top-bar__status cursor-pointer"
-					title="Simulated AirPort: Connected"
-				/>
-
-				{/* Simulated Audio */}
-				<IconVolume
-					size={15}
-					className="retro-top-bar__status cursor-pointer"
-					title="Speaker: 80%"
+					title="Simulated Satellite Uplink: Connected"
 				/>
 
 				{/* Simulated Battery — segmented CRT bar */}
