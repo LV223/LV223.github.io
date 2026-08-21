@@ -125,23 +125,31 @@ export const COMMANDS: Record<
 // without pulling this full data module, which imports allPosts.)
 export { TERMINAL_THEME_STORAGE_KEY, TERMINAL_THEMES, getStoredTerminalTheme } from "./theme";
 
-// Rainbow-colored ASCII art for "MU-TH-UR 6000" — 1980s BBS/ANSI-style
-// block lettering (box-drawing glyphs), two stacked blocks so the full
-// name fits the terminal width. Rendered compact via [data-art] CSS.
+// ASCII art for "MU-TH-UR 6000" — 1980s BBS/ANSI-style block lettering
+// (box-drawing glyphs), two stacked blocks so the full name fits the
+// terminal width. Rendered compact via [data-art] CSS.
+// Colors reference the active terminal theme's own tokens (see ./theme and
+// crt-terminal.css) with a subtle accent→boot→fg banding cycle, so the
+// banner stays inside whatever phosphor the user has selected.
+const ART_BANDING = [
+	"var(--term-accent)",
+	"var(--term-boot)",
+	"var(--term-fg)",
+] as const;
 export const WELCOME_ART_LINES = [
-	{ text: "███╗   ███╗██╗   ██╗      ████████╗      ██╗  ██╗      ██╗   ██╗██████╗ ", color: "#ff6b6b" },
-	{ text: "████╗ ████║██║   ██║      ╚══██╔══╝      ██║  ██║      ██║   ██║██╔══██╗", color: "#feca57" },
-	{ text: "██╔████╔██║██║   ██║██████   ██║   █████████████║████████║   ██║██████╔╝", color: "#48dbfb" },
-	{ text: "██║╚██╔╝██║██║   ██║╚════╝   ██║   ╚════╝██╔══██║╚════╝██║   ██║██╔══██╗", color: "#ff9ff3" },
-	{ text: "██║ ╚═╝ ██║╚██████╔╝         ██║         ██║  ██║      ╚██████╔╝██║  ██║", color: "#54a0ff" },
-	{ text: "╚═╝     ╚═╝ ╚═════╝          ╚═╝         ╚═╝  ╚═╝       ╚═════╝ ╚═╝  ╚═╝", color: "#5f27cd" },
-	{ text: "", color: "#5f27cd" },
-	{ text: " ██████╗  ██████╗  ██████╗  ██████╗ ", color: "#ff6b6b" },
-	{ text: "██╔═══██╗██╔═══██╗██╔═══██╗██╔═══██╗", color: "#feca57" },
-	{ text: "██║   ██║██║   ██║██║   ██║██║   ██║", color: "#48dbfb" },
-	{ text: "██║▄▄ ██║██║   ██║██║   ██║██║   ██║", color: "#ff9ff3" },
-	{ text: "╚██████╔╝╚██████╔╝╚██████╔╝╚██████╔╝", color: "#54a0ff" },
-	{ text: " ╚═════╝  ╚═════╝  ╚═════╝  ╚═════╝ ", color: "#5f27cd" },
+	{ text: "███╗   ███╗██╗   ██╗      ████████╗      ██╗  ██╗      ██╗   ██╗██████╗ ", color: ART_BANDING[0] },
+	{ text: "████╗ ████║██║   ██║      ╚══██╔══╝      ██║  ██║      ██║   ██║██╔══██╗", color: ART_BANDING[1] },
+	{ text: "██╔████╔██║██║   ██║██████   ██║   █████████████║████████║   ██║██████╔╝", color: ART_BANDING[2] },
+	{ text: "██║╚██╔╝██║██║   ██║╚════╝   ██║   ╚════╝██╔══██║╚════╝██║   ██║██╔══██╗", color: ART_BANDING[0] },
+	{ text: "██║ ╚═╝ ██║╚██████╔╝         ██║         ██║  ██║      ╚██████╔╝██║  ██║", color: ART_BANDING[1] },
+	{ text: "╚═╝     ╚═╝ ╚═════╝          ╚═╝         ╚═╝  ╚═╝       ╚═════╝ ╚═╝  ╚═╝", color: ART_BANDING[2] },
+	{ text: "", color: ART_BANDING[2] },
+	{ text: " ██████╗  ██████╗  ██████╗  ██████╗ ", color: ART_BANDING[0] },
+	{ text: "██╔═══██╗██╔═══██╗██╔═══██╗██╔═══██╗", color: ART_BANDING[1] },
+	{ text: "██║   ██║██║   ██║██║   ██║██║   ██║", color: ART_BANDING[2] },
+	{ text: "██║▄▄ ██║██║   ██║██║   ██║██║   ██║", color: ART_BANDING[0] },
+	{ text: "╚██████╔╝╚██████╔╝╚██████╔╝╚██████╔╝", color: ART_BANDING[1] },
+	{ text: " ╚═════╝  ╚═════╝  ╚═════╝  ╚═════╝ ", color: ART_BANDING[2] },
 ];
 
 // Boot sequence messages — USCSS Prometheus system initialization

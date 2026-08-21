@@ -350,7 +350,10 @@ export function TerminalShell({
 									style={{
 										color: line.color || undefined,
 										textShadow: line.color
-											? `0 0 9px ${line.color}88, 0 0 22px ${line.color}33`
+											? line.color.startsWith("var(")
+												// Theme-token colors: glow via the theme's own tokens
+												? "0 0 9px var(--term-glow-strong), 0 0 22px var(--term-glow-soft)"
+												: `0 0 9px ${line.color}88, 0 0 22px ${line.color}33`
 											: line.type === "input"
 												? "0 0 9px rgba(140,248,255,0.58), 0 0 20px rgba(140,248,255,0.18)"
 										: line.type === "boot"
