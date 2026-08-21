@@ -125,21 +125,23 @@ export const COMMANDS: Record<
 // without pulling this full data module, which imports allPosts.)
 export { TERMINAL_THEME_STORAGE_KEY, TERMINAL_THEMES, getStoredTerminalTheme } from "./theme";
 
-// Rainbow-colored ASCII art for "MU-TH-UR 6000" (two stacked blocks so the
-// full name fits the terminal width)
+// Rainbow-colored ASCII art for "MU-TH-UR 6000" — 1980s BBS/ANSI-style
+// block lettering (box-drawing glyphs), two stacked blocks so the full
+// name fits the terminal width. Rendered compact via [data-art] CSS.
 export const WELCOME_ART_LINES = [
-	{ text: " __  __   _   _          _____   _   _          _   _   ____ ", color: "#ff6b6b" },
-	{ text: "|  \\/  | | | | |  ____  |_   _| | | | |  ____  | | | | |  _ \\", color: "#feca57" },
-	{ text: "| |\\/| | | | | | |____|   | |   | |_| | |____| | | | | | |_) |", color: "#48dbfb" },
-	{ text: "| |  | | | |_| |          | |   |  _  |        | |_| | |  _ <", color: "#ff9ff3" },
-	{ text: "|_|  |_|  \\___/           |_|   |_| |_|         \\___/  |_| \\_\\", color: "#54a0ff" },
-	{ text: "                                                              ", color: "#5f27cd" },
-	{ text: "                 __      ___     ___     ___                  ", color: "#ff6b6b" },
-	{ text: "                / /_    / _ \\   / _ \\   / _ \\                 ", color: "#feca57" },
-	{ text: "               | '_ \\  | | | | | | | | | | | |                ", color: "#48dbfb" },
-	{ text: "               | (_) | | |_| | | |_| | | |_| |                ", color: "#ff9ff3" },
-	{ text: "                \\___/   \\___/   \\___/   \\___/                 ", color: "#54a0ff" },
-	{ text: "                                                              ", color: "#5f27cd" },
+	{ text: "███╗   ███╗██╗   ██╗      ████████╗      ██╗  ██╗      ██╗   ██╗██████╗ ", color: "#ff6b6b" },
+	{ text: "████╗ ████║██║   ██║      ╚══██╔══╝      ██║  ██║      ██║   ██║██╔══██╗", color: "#feca57" },
+	{ text: "██╔████╔██║██║   ██║██████   ██║   █████████████║████████║   ██║██████╔╝", color: "#48dbfb" },
+	{ text: "██║╚██╔╝██║██║   ██║╚════╝   ██║   ╚════╝██╔══██║╚════╝██║   ██║██╔══██╗", color: "#ff9ff3" },
+	{ text: "██║ ╚═╝ ██║╚██████╔╝         ██║         ██║  ██║      ╚██████╔╝██║  ██║", color: "#54a0ff" },
+	{ text: "╚═╝     ╚═╝ ╚═════╝          ╚═╝         ╚═╝  ╚═╝       ╚═════╝ ╚═╝  ╚═╝", color: "#5f27cd" },
+	{ text: "", color: "#5f27cd" },
+	{ text: " ██████╗  ██████╗  ██████╗  ██████╗ ", color: "#ff6b6b" },
+	{ text: "██╔═══██╗██╔═══██╗██╔═══██╗██╔═══██╗", color: "#feca57" },
+	{ text: "██║   ██║██║   ██║██║   ██║██║   ██║", color: "#48dbfb" },
+	{ text: "██║▄▄ ██║██║   ██║██║   ██║██║   ██║", color: "#ff9ff3" },
+	{ text: "╚██████╔╝╚██████╔╝╚██████╔╝╚██████╔╝", color: "#54a0ff" },
+	{ text: " ╚═════╝  ╚═════╝  ╚═════╝  ╚═════╝ ", color: "#5f27cd" },
 ];
 
 // Boot sequence messages — USCSS Prometheus system initialization

@@ -66,6 +66,20 @@
 		animation: neon-glow 2.8s ease-in-out infinite;
 	}
 
+	/* Boot ASCII logo: 80s BBS-style block art, rendered compact so the
+	   full-width banner fits without wrapping (base text is 11px/sm:14px) */
+	.crt-window__output [data-art="true"] {
+		font-size: 7.5px;
+		line-height: 1.15;
+	}
+
+	@media (min-width: 640px) {
+		.crt-window__output [data-art="true"] {
+			font-size: 10px;
+			line-height: 1.1;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.animate-neon-glow {
 			filter: saturate(0.7) brightness(0.95);
